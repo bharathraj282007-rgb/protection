@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste Collection Request Portal | Clean & Green EcoCity</title>
+    <meta name="description" content="Citizens can report waste accumulation, upload images, request pickup, and track complaint resolution in real-time.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="navbar" id="topHeader">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo" id="navLogoBtn">
+                <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div class="logo-text">EcoClean <span>Portal</span></div>
+            </a>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active" id="nav-home"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#report" class="nav-link" id="nav-report"><i class="fa-solid fa-file-circle-plus"></i> Report Waste</a>
+                <a href="#track" class="nav-link" id="nav-track"><i class="fa-solid fa-magnifying-glass-location"></i> Track Complaint</a>
+                <a href="#admin" class="nav-link" id="nav-admin"><i class="fa-solid fa-user-shield"></i> Admin Dashboard</a>
+                <a href="#about" class="nav-link" id="nav-about"><i class="fa-solid fa-circle-info"></i> About</a>
+                <a href="#contact" class="nav-link" id="nav-contact"><i class="fa-solid fa-address-book"></i> Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#report" class="btn btn-primary nav-cta"><i class="fa-solid fa-plus"></i> New Report</a>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container (SPA View Switcher) -->
+    <main>
+        
+        <!-- SECTION 1: HOME PAGE -->
+        <section id="home" class="page-section active-section">
+            <!-- Hero Banner -->
+            <div class="hero-section">
+                <div class="hero-backdrop"></div>
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-seedling"></i> Municipal Eco-Initiative
+                    </div>
+                    <h1 class="hero-title">Waste Collection Request Portal</h1>
+                    <p class="hero-description">
+                        Citizens can report waste accumulation, upload images, request pickup, and track complaint resolution transparently and efficiently.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#report" class="btn btn-emerald btn-lg" id="heroReportBtn">
+                            <i class="fa-solid fa-camera"></i> Report Waste
+                        </a>
+                        <a href="#track" class="btn btn-outline btn-lg" id="heroTrackBtn">
+                            <i class="fa-solid fa-location-crosshairs"></i> Track Complaint
+                        </a>
+                    </div>
+
+                    <!-- Impact Stats Counter -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                            <div class="stat-data">
+                                <h3 id="statTotalComplaints">148</h3>
+                                <p>Total Reported</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon resolved"><i class="fa-solid fa-circle-check"></i></div>
+                            <div class="stat-data">
+                                <h3 id="statResolvedCount">124</h3>
+                                <p>Waste Cleared</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon pending"><i class="fa-solid fa-truck-clock"></i></div>
+                            <div class="stat-data">
+                                <h3 id="statPendingCount">24</h3>
+                                <p>Active Pickups</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon rate"><i class="fa-solid fa-bolt"></i></div>
+                            <div class="stat-data">
+                                <h3>&lt; 24h</h3>
+                                <p>Avg. Response Time</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works Section -->
+            <div class="container section-padding">
+                <div class="section-header">
+                    <span class="sub-heading">Simple 4-Step Process</span>
+                    <h2 class="section-title">How It Works</h2>
+                    <div class="title-bar"></div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="step-num">01</div>
+                        <div class="feature-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                        <h3>Report Waste</h3>
+                        <p>Fill out the report form with location, waste type, and upload a clear photograph of the accumulation.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="step-num">02</div>
+                        <div class="feature-icon"><i class="fa-solid fa-id-card"></i></div>
+                        <h3>Get Complaint ID</h3>
+                        <p>Receive an automated Complaint ID (e.g. WC1001) instantly for tracking your request.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="step-num">03</div>
+                        <div class="feature-icon"><i class="fa-solid fa-truck-pickup"></i></div>
+                        <h3>Sanitation Dispatch</h3>
+                        <p>Municipal sanitation teams are notified, assigned, and dispatched to clean the designated location.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="step-num">04</div>
+                        <div class="feature-icon"><i class="fa-solid fa-sparkles"></i></div>
+                        <h3>Resolution & Tracking</h3>
+                        <p>Track real-time status from Submitted to Resolved and verify neighborhood cleanliness.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <div class="bg-light section-padding">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="sub-heading">Categories Supported</span>
+                        <h2 class="section-title">Types of Waste Managed</h2>
+                        <div class="title-bar"></div>
+                    </div>
+                    <div class="waste-types-grid">
+                        <div class="waste-type-card">
+                            <i class="fa-solid fa-bottle-water icon-plastic"></i>
+                            <h4>Plastic & Dry</h4>
+                            <p>Bottles, containers, packaging material, recyclable plastics.</p>
+                        </div>
+                        <div class="waste-type-card">
+                            <i class="fa-solid fa-apple-whole icon-organic"></i>
+                            <h4>Organic & Wet</h4>
+                            <p>Food waste, garden trimmings, biodegradable household waste.</p>
+                        </div>
+                        <div class="waste-type-card">
+                            <i class="fa-solid fa-kit-medical icon-medical"></i>
+                            <h4>Medical Waste</h4>
+                            <p>Pharmaceuticals, masks, syringes requiring hazardous handling.</p>
+                        </div>
+                        <div class="waste-type-card">
+                            <i class="fa-solid fa-trowel-bricks icon-construction"></i>
+                            <h4>Construction & Debris</h4>
+                            <p>Concrete chunks, bricks, tiles, sand, and renovation rubble.</p>
+                        </div>
+                        <div class="waste-type-card">
+                            <i class="fa-solid fa-dumpster icon-other"></i>
+                            <h4>Other & Bulk</h4>
+                            <p>Discarded furniture, mattresses, e-waste, and mixed dumps.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: REPORT WASTE PAGE -->
+        <section id="report" class="page-section hidden-section">
+            <div class="container section-padding">
+                <div class="form-wrapper">
+                    <div class="form-header">
+                        <div class="header-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                        <h2>Report Waste Accumulation</h2>
+                        <p>Provide accurate location and waste details to help our sanitation squad respond quickly.</p>
+                    </div>
+
+                    <form id="reportWasteForm" class="styled-form" novalidate>
+                        <div class="form-grid">
+                            <!-- Citizen Name -->
+                            <div class="input-group">
+                                <label for="citizenName"><i class="fa-solid fa-user"></i> Citizen Name <span class="req">*</span></label>
+                                <input type="text" id="citizenName" placeholder="Enter your full name" required>
+                                <small class="error-msg" id="nameError">Please enter your name.</small>
+                            </div>
+
+                            <!-- Mobile Number -->
+                            <div class="input-group">
+                                <label for="mobileNumber"><i class="fa-solid fa-phone"></i> Mobile Number <span class="req">*</span></label>
+                                <input type="tel" id="mobileNumber" placeholder="10-digit mobile number (e.g., 9876543210)" maxlength="10" required>
+                                <small class="error-msg" id="mobileError">Mobile number must contain exactly 10 digits.</small>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="input-group">
+                                <label for="email"><i class="fa-solid fa-envelope"></i> Email Address <span class="req">*</span></label>
+                                <input type="email" id="email" placeholder="example@domain.com" required>
+                                <small class="error-msg" id="emailError">Please enter a valid email address.</small>
+                            </div>
+
+                            <!-- Date -->
+                            <div class="input-group">
+                                <label for="reportDate"><i class="fa-solid fa-calendar-days"></i> Incident Date <span class="req">*</span></label>
+                                <input type="date" id="reportDate" required>
+                                <small class="error-msg" id="dateError">Please select a valid date.</small>
+                            </div>
+
+                            <!-- Waste Location -->
+                            <div class="input-group full-width">
+                                <label for="wasteLocation"><i class="fa-solid fa-location-dot"></i> Waste Location Address <span class="req">*</span></label>
+                                <div class="location-input-wrapper">
+                                    <input type="text" id="wasteLocation" placeholder="Street, Landmark, Sector, Area Name" required>
+                                    <button type="button" class="btn btn-secondary btn-sm" id="detectLocationBtn" title="Use Current GPS Simulation">
+                                        <i class="fa-solid fa-crosshairs"></i> Auto Location
+                                    </button>
+                                </div>
+                                <small class="error-msg" id="locationError">Please specify the exact location of the waste.</small>
+                            </div>
+
+                            <!-- Waste Type -->
+                            <div class="input-group full-width">
+                                <label for="wasteType"><i class="fa-solid fa-tags"></i> Waste Category <span class="req">*</span></label>
+                                <select id="wasteType" required>
+                                    <option value="" disabled selected>Select waste category...</option>
+                                    <option value="Plastic">Plastic & Dry Waste</option>
+                                    <option value="Organic">Organic & Bio-Decomposable</option>
+                                    <option value="Medical">Medical & Hazardous Waste</option>
+                                    <option value="Construction">Construction Debris</option>
+                                    <option value="Other">Other / Mixed Bulk Waste</option>
+                                </select>
+                                <small class="error-msg" id="typeError">Please select a waste category.</small>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="input-group full-width">
+                                <label for="description"><i class="fa-solid fa-align-left"></i> Detailed Description <span class="req">*</span></label>
+                                <textarea id="description" rows="4" placeholder="Describe the volume of waste, severity, landmarks, or special hazard notes..." required></textarea>
+                                <small class="error-msg" id="descError">Please provide a short description.</small>
+                            </div>
+
+                            <!-- Upload Image -->
+                            <div class="input-group full-width">
+                                <label><i class="fa-solid fa-image"></i> Upload Photo (Optional / Preset)</label>
+                                <div class="file-upload-area" id="dropZone">
+                                    <input type="file" id="imageUpload" accept="image/*" class="file-input">
+                                    <div class="upload-placeholder" id="uploadPlaceholder">
+                                        <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                                        <p><strong>Click to browse</strong> or drag & drop photo here</p>
+                                        <span>PNG, JPG, WEBP up to 5MB</span>
+                                    </div>
+                                    <div class="image-preview-wrapper hidden" id="previewWrapper">
+                                        <img id="imagePreview" src="" alt="Waste Preview">
+                                        <button type="button" class="btn-remove-img" id="removeImgBtn" title="Remove Photo">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="preset-images-note">
+                                    <span>Or select a sample photo preset:</span>
+                                    <div class="preset-buttons">
+                                        <button type="button" class="btn-preset" data-preset="plastic"><i class="fa-solid fa-bottle-water"></i> Plastic Dump</button>
+                                        <button type="button" class="btn-preset" data-preset="organic"><i class="fa-solid fa-leaf"></i> Organic Heap</button>
+                                        <button type="button" class="btn-preset" data-preset="construction"><i class="fa-solid fa-cubes"></i> Rubble</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Submit Button -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-emerald btn-lg full-btn" id="submitReportBtn">
+                                <i class="fa-solid fa-paper-plane"></i> Submit Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: COMPLAINT TRACKING PAGE -->
+        <section id="track" class="page-section hidden-section">
+            <div class="container section-padding">
+                <div class="tracking-wrapper">
+                    <div class="section-header">
+                        <span class="sub-heading">Live Status Lookup</span>
+                        <h2 class="section-title">Track Complaint Resolution</h2>
+                        <div class="title-bar"></div>
+                    </div>
+
+                    <!-- Search Box -->
+                    <div class="search-card">
+                        <form id="trackSearchForm" class="search-form">
+                            <div class="search-input-group">
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                <input type="text" id="trackInput" placeholder="Enter Complaint ID (e.g. WC1001)" required>
+                                <button type="submit" class="btn btn-emerald" id="trackSearchBtn">
+                                    <i class="fa-solid fa-search"></i> Search Status
+                                </button>
+                            </div>
+                        </form>
+                        <div class="quick-samples">
+                            <span>Quick Demo IDs:</span>
+                            <div class="sample-pills" id="samplePillsContainer">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tracking Result Card (Hidden until searched) -->
+                    <div id="trackingResult" class="tracking-result-card hidden">
+                        <div class="result-header">
+                            <div class="result-title">
+                                <h3>Complaint #<span id="resComplaintId">WC1001</span></h3>
+                                <span class="status-badge" id="resStatusBadge">Submitted</span>
+                            </div>
+                            <div class="result-actions">
+                                <button class="btn btn-outline btn-sm" id="resSimulateBtn" title="Simulate Status Advance for Demo">
+                                    <i class="fa-solid fa-forward-step"></i> Simulate Progress
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 4-Step Progress Stepper -->
+                        <div class="stepper-wrapper">
+                            <div class="stepper-track">
+                                <div class="stepper-progress-line" id="stepperLine"></div>
+                            </div>
+                            <div class="step-item" id="step-submitted">
+                                <div class="step-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                                <div class="step-label">Submitted</div>
+                                <div class="step-date" id="dateSubmittedStep">Today</div>
+                            </div>
+                            <div class="step-item" id="step-assigned">
+                                <div class="step-icon"><i class="fa-solid fa-user-gear"></i></div>
+                                <div class="step-label">Assigned</div>
+                                <div class="step-date" id="dateAssignedStep">Pending</div>
+                            </div>
+                            <div class="step-item" id="step-in-progress">
+                                <div class="step-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                                <div class="step-label">In Progress</div>
+                                <div class="step-date" id="dateProgressStep">Pending</div>
+                            </div>
+                            <div class="step-item" id="step-resolved">
+                                <div class="step-icon"><i class="fa-solid fa-circle-check"></i></div>
+                                <div class="step-label">Resolved</div>
+                                <div class="step-date" id="dateResolvedStep">Pending</div>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Information Grid -->
+                        <div class="details-grid">
+                            <div class="details-column">
+                                <div class="detail-item">
+                                    <span class="detail-label"><i class="fa-solid fa-user"></i> Citizen Name</span>
+                                    <span class="detail-val" id="resName">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label"><i class="fa-solid fa-location-dot"></i> Location</span>
+                                    <span class="detail-val" id="resLocation">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label"><i class="fa-solid fa-tags"></i> Waste Category</span>
+                                    <span class="detail-val" id="resCategory">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label"><i class="fa-solid fa-calendar"></i> Submitted Date</span>
+                                    <span class="detail-val" id="resDate">-</span>
+                                </div>
+                            </div>
+
+                            <div class="details-column">
+                                <div class="detail-item">
+                                    <span class="detail-label"><i class="fa-solid fa-phone"></i> Contact</span>
+                                    <span class="detail-val" id="resContact">-</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label"><i class="fa-solid fa-align-left"></i> Description</span>
+                                    <p class="detail-text" id="resDescription">-</p>
+                                </div>
+                                <div class="detail-item" id="resImageContainer">
+                                    <span class="detail-label"><i class="fa-solid fa-image"></i> Photo Attachment</span>
+                                    <div class="photo-thumbnail">
+                                        <img id="resPhoto" src="" alt="Waste Attachment">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Not Found State -->
+                    <div id="trackingNotFound" class="empty-state-card hidden">
+                        <i class="fa-solid fa-circle-exclamation empty-icon"></i>
+                        <h3>Complaint Not Found</h3>
+                        <p>No complaint record matched the ID you entered. Please verify the ID (e.g., WC1001) or report a new issue.</p>
+                        <a href="#report" class="btn btn-emerald btn-sm mt-3"><i class="fa-solid fa-plus"></i> File New Complaint</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ADMIN DASHBOARD PAGE -->
+        <section id="admin" class="page-section hidden-section">
+            <div class="container section-padding">
+                <div class="admin-wrapper">
+                    <div class="admin-top-bar">
+                        <div>
+                            <span class="sub-heading">Municipal Control Panel</span>
+                            <h2 class="section-title">Admin Dashboard</h2>
+                        </div>
+                        <div class="admin-top-actions">
+                            <button class="btn btn-outline btn-sm" id="seedDataBtn">
+                                <i class="fa-solid fa-arrows-rotate"></i> Reset Sample Complaints
+                            </button>
+                            <button class="btn btn-emerald btn-sm" id="adminRefreshBtn">
+                                <i class="fa-solid fa-rotate"></i> Refresh Data
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Metric Cards -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span>Total Complaints</span>
+                                <i class="fa-solid fa-folder-open metric-icon total"></i>
+                            </div>
+                            <h2 id="admTotal">0</h2>
+                            <p class="metric-footer">All logged reports</p>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span>Submitted (Pending)</span>
+                                <i class="fa-solid fa-clock metric-icon pending"></i>
+                            </div>
+                            <h2 id="admPending">0</h2>
+                            <p class="metric-footer">Awaiting squad assignment</p>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span>In Progress</span>
+                                <i class="fa-solid fa-truck-moving metric-icon progress"></i>
+                            </div>
+                            <h2 id="admProgress">0</h2>
+                            <p class="metric-footer">Pickup squads dispatched</p>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span>Resolved</span>
+                                <i class="fa-solid fa-circle-check metric-icon resolved"></i>
+                            </div>
+                            <h2 id="admResolved">0</h2>
+                            <p class="metric-footer">Cleaned and closed</p>
+                        </div>
+                    </div>
+
+                    <!-- Complaints Table & Filters -->
+                    <div class="table-card">
+                        <div class="table-controls">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="adminSearchInput" placeholder="Search by ID, Name, or Location...">
+                            </div>
+                            <div class="filter-box">
+                                <select id="adminStatusFilter">
+                                    <option value="All">All Statuses</option>
+                                    <option value="Submitted">Submitted</option>
+                                    <option value="Assigned">Assigned</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="Resolved">Resolved</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Data Table -->
+                        <div class="table-responsive">
+                            <table class="data-table" id="complaintsTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Citizen Name</th>
+                                        <th>Category</th>
+                                        <th>Location</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th class="text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableBody">
+                                    <!-- Dynamic Rows Rendered by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="table-footer">
+                            <span id="tableRecordCount">Showing 0 records</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ABOUT PAGE -->
+        <section id="about" class="page-section hidden-section">
+            <div class="container section-padding">
+                <div class="about-wrapper">
+                    <div class="section-header text-center">
+                        <span class="sub-heading">About Our Initiative</span>
+                        <h2 class="section-title">Waste Collection Request Portal</h2>
+                        <div class="title-bar center-bar"></div>
+                    </div>
+
+                    <div class="about-card-main">
+                        <div class="about-quote">
+                            <i class="fa-solid fa-quote-left quote-icon"></i>
+                            <p>
+                                "This portal helps citizens report waste accumulation easily. Municipal authorities receive complaints, collect waste, and update the complaint status to improve cleanliness and transparency."
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="about-grid">
+                        <div class="about-info-card">
+                            <div class="card-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                            <h3>Citizen-Centric Governance</h3>
+                            <p>Empowering residents to actively participate in keeping urban and rural neighborhoods clean, sanitary, and eco-friendly.</p>
+                        </div>
+
+                        <div class="about-info-card">
+                            <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                            <h3>Real-Time Accountability</h3>
+                            <p>Every submitted complaint receives a transparent tracking status, ensuring sanitation workers fulfill requests promptly.</p>
+                        </div>
+
+                        <div class="about-info-card">
+                            <div class="card-icon"><i class="fa-solid fa-recycle"></i></div>
+                            <h3>Sustainable Environment</h3>
+                            <p>Proper segregation and timely collection prevent disease outbreaks, water clogging, and environmental degradation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: CONTACT PAGE -->
+        <section id="contact" class="page-section hidden-section">
+            <div class="container section-padding">
+                <div class="contact-wrapper">
+                    <div class="section-header text-center">
+                        <span class="sub-heading">Get In Touch</span>
+                        <h2 class="section-title">Contact Municipal Helpline</h2>
+                        <div class="title-bar center-bar"></div>
+                    </div>
+
+                    <div class="contact-grid">
+                        <!-- Contact Info Box -->
+                        <div class="contact-info-card">
+                            <h3>Help & Support Desk</h3>
+                            <p>Reach out to the municipal sanitation department for emergency cleanups or municipal inquiries.</p>
+
+                            <div class="contact-details">
+                                <div class="contact-item">
+                                    <div class="c-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                                    <div>
+                                        <strong>Emergency Helpline</strong>
+                                        <p>+1 (800) 555-CLEAN (25326)</p>
+                                    </div>
+                                </div>
+
+                                <div class="contact-item">
+                                    <div class="c-icon"><i class="fa-solid fa-envelope"></i></div>
+                                    <div>
+                                        <strong>Email Desk</strong>
+                                        <p>support@ecocleanportal.gov</p>
+                                    </div>
+                                </div>
+
+                                <div class="contact-item">
+                                    <div class="c-icon"><i class="fa-solid fa-building-columns"></i></div>
+                                    <div>
+                                        <strong>Headquarter Office</strong>
+                                        <p>Municipal Sanitation Complex, 100 Green Planet Way, EcoCity</p>
+                                    </div>
+                                </div>
+
+                                <div class="contact-item">
+                                    <div class="c-icon"><i class="fa-solid fa-clock"></i></div>
+                                    <div>
+                                        <strong>Working Hours</strong>
+                                        <p>Monday – Saturday: 7:00 AM – 7:00 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Form -->
+                        <div class="contact-form-card">
+                            <h3>Send Message</h3>
+                            <form id="contactForm">
+                                <div class="input-group">
+                                    <label for="cName">Your Name</label>
+                                    <input type="text" id="cName" placeholder="Full Name" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="cEmail">Your Email</label>
+                                    <input type="email" id="cEmail" placeholder="Email Address" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="cSubject">Subject</label>
+                                    <input type="text" id="cSubject" placeholder="General Inquiry / Feedback" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="cMessage">Message</label>
+                                    <textarea id="cMessage" rows="4" placeholder="Write your message..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-emerald full-btn">
+                                    <i class="fa-solid fa-paper-plane"></i> Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Success Modal Popup -->
+    <div class="modal-overlay hidden" id="successModal">
+        <div class="modal-card">
+            <div class="modal-header success">
+                <i class="fa-solid fa-circle-check modal-icon"></i>
+                <h2>Complaint Submitted Successfully!</h2>
+            </div>
+            <div class="modal-body">
+                <p>Your waste collection request has been registered in the municipal portal.</p>
+                <div class="complaint-id-box">
+                    <span>Your Unique Complaint ID</span>
+                    <h1 id="modalComplaintId">WC1001</h1>
+                    <button class="btn btn-sm btn-copy" id="copyIdBtn">
+                        <i class="fa-solid fa-copy"></i> Copy ID
+                    </button>
+                </div>
+                <p class="small-text">Save this ID to track the real-time resolution status of your request.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="modalCloseBtn">Close</button>
+                <button class="btn btn-emerald" id="modalTrackBtn"><i class="fa-solid fa-magnifying-glass"></i> Track Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Status Update Modal -->
+    <div class="modal-overlay hidden" id="adminUpdateModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <i class="fa-solid fa-pen-to-square modal-icon"></i>
+                <h2>Update Complaint Status</h2>
+            </div>
+            <div class="modal-body">
+                <p>Change status for Complaint <strong>#<span id="updateModalId">WC1001</span></strong></p>
+                <div class="input-group mt-3">
+                    <label for="updateStatusSelect">New Status</label>
+                    <select id="updateStatusSelect" class="form-select">
+                        <option value="Submitted">Submitted (Received)</option>
+                        <option value="Assigned">Assigned (Team Designated)</option>
+                        <option value="In Progress">In Progress (Collection Underway)</option>
+                        <option value="Resolved">Resolved (Area Cleaned)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="adminModalCancelBtn">Cancel</button>
+                <button class="btn btn-emerald" id="adminModalSaveBtn"><i class="fa-solid fa-check"></i> Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Complaint Detail Modal for Admin -->
+    <div class="modal-overlay hidden" id="adminViewModal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <i class="fa-solid fa-file-lines modal-icon"></i>
+                <h2>Complaint Detail #<span id="viewModalId">WC1001</span></h2>
+                <button class="modal-x" id="viewModalCloseX">&times;</button>
+            </div>
+            <div class="modal-body" id="viewModalBody">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="viewModalCloseBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fa-solid fa-leaf"></i> EcoClean Portal
+                    </div>
+                    <p>Building a cleaner, healthier, and sustainable city through civic collaboration and efficient waste management.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#report">Report Waste</a></li>
+                        <li><a href="#track">Track Complaint</a></li>
+                        <li><a href="#admin">Admin Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Support & Info</h4>
+                    <ul>
+                        <li><a href="#about">About Initiative</a></li>
+                        <li><a href="#contact">Helpline Contact</a></li>
+                        <li><a href="#report">Waste Categories</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-social">
+                    <h4>Connect With Us</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Waste Collection Request Portal | EcoClean Municipal Department. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
